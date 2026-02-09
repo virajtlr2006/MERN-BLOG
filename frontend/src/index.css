@@ -1,0 +1,90 @@
+@import "tailwindcss";
+
+@theme {
+  /* Using a modern sans-serif stack */
+  --font-display: "Plus Jakarta Sans", "Inter", sans-serif;
+  --font-body: "Inter", system-ui, sans-serif;
+  
+  /* Sophisticated Dark Theme - "Midnight & Ember" */
+  --color-brand-bg: #09090b;       /* Zinc 950 */
+  --color-brand-surface: #121215;  /* Custom Dark */
+  --color-brand-surface-uplift: #1c1c21;
+  --color-brand-border: #27272a;   /* Zinc 800 */
+  
+  --color-brand-text: #f4f4f5;     /* Zinc 100 */
+  --color-brand-text-secondary: #a1a1aa; /* Zinc 400 */
+  
+  /* Warm vibrant accents to counter the "AI Blue" look */
+  --color-accent-primary: #f59e0b; /* Amber 500 */
+  --color-accent-highlight: #f43f5e; /* Rose 500 */
+  --color-accent-glow: rgba(245, 158, 11, 0.15);
+
+  --animate-fade-in: fade-in 0.6s ease-out forwards;
+  --animate-slide-up: slide-up 0.5s ease-out forwards;
+  
+  @keyframes fade-in {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  
+  @keyframes slide-up {
+    0% { transform: translateY(20px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+}
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  background-color: var(--color-brand-bg);
+  color: var(--color-brand-text);
+  font-family: var(--font-body);
+  /* Minimal ambient grain or gradient */
+  background-image: 
+    radial-gradient(circle at 15% 0%, rgba(245, 158, 11, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 85% 30%, rgba(244, 63, 94, 0.05) 0%, transparent 40%);
+  background-attachment: fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Typography Overrides */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  letter-spacing: -0.025em;
+  color: white;
+}
+
+/* Utilities */
+.glass-nav {
+  background: rgba(9, 9, 11, 0.8);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+}
+
+.card-hover {
+  transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+  border-color: var(--color-brand-border);
+}
+
+.text-gradient {
+  background: linear-gradient(135deg, #fff 30%, var(--color-brand-text-secondary));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.text-gradient-accent {
+  background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-highlight));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Form Elements - High Contrast */
+input, textarea, select {
+  @apply bg-white text-black border border-gray-300 rounded-lg px-4 py-3 outline-none focus:border-accent-primary transition-colors duration-200 w-full placeholder-gray-500;
+}
