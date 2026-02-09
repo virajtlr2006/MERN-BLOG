@@ -69,10 +69,21 @@ function Posts() {
             {posts.map((post) => (
               <article 
                 key={post._id} 
-                className="group flex flex-col justify-between rounded-3xl bg-brand-surface border border-brand-border p-6 hover:border-brand-border/80 card-hover cursor-pointer h-full"
+                className="group flex flex-col justify-between rounded-3xl bg-brand-surface border border-brand-border p-6 hover:border-brand-border/80 card-hover cursor-pointer h-full overflow-hidden"
                 onClick={() => navigate(`/posts/${post._id}`)}
               >
                 <div className="mb-6">
+                  {post.image && (
+                    <div className="mb-6 -mx-6 -mt-6">
+                       <img 
+                         src={post.image} 
+                         alt={post.title} 
+                         className="w-full h-48 object-cover border-b border-brand-border"
+                         onError={(e) => { e.target.style.display = 'none'; }} 
+                       />
+                    </div>
+                  )}
+
                   <div className="flex items-center justify-between mb-4">
                     <span className="text-xs font-mono text-accent-primary px-2 py-1 rounded bg-accent-primary/10 tracking-widest uppercase">
                       {post.category}

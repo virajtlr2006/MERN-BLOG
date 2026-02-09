@@ -11,6 +11,7 @@ function PostDetail() {
   const [editTitle, setEditTitle] = useState('');
   const [editContent, setEditContent] = useState('');
   const [editCategory, setEditCategory] = useState('');
+  const [editImage, setEditImage] = useState('');
   const [editingComment, setEditingComment] = useState(null);
   const [editCommentText, setEditCommentText] = useState('');
   const [error, setError] = useState('');
@@ -29,6 +30,7 @@ function PostDetail() {
       setEditTitle(response.data.title);
       setEditContent(response.data.content);
       setEditCategory(response.data.category);
+      setEditImage(response.data.image || '');
     } catch (err) {
       setError('Failed to load post');
     }
@@ -46,7 +48,12 @@ function PostDetail() {
   const handleUpdatePost = async (e) => {
     e.preventDefault();
     try {
-      const response = await axios.put('http://localhost:5000/api/posts/' + id, { title: editTitle, content: editContent, category: editCategory });
+      const response = await axios.put('http://localhost:5000/api/posts/' + id, { 
+        title: editTitle, 
+        content: editContent, 
+        category: editCategory,
+        image: editImage
+      });
       setEditing(false);
       fetchPost();
     } catch (err) {
@@ -112,7 +119,7 @@ function PostDetail() {
               <span className="px-3 py-1 bg-accent-primary/10 text-accent-primary rounded-full text-xs font-bold tracking-widest uppercase">{post.category}</span>
            </div>
            {!editing ? (
-             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight">{post.title}</h1>
+             <h1 className="text-4xl md:text-6xl font-bold mb-6 leading-tight max-w-5xl mx-auto">{post.title}</h1>
            ) : (
              <input type="text" value={editTitle} onChange={(e) => setEditTitle(e.target.value)} className="text-4xl w-full bg-brand-surface border border-brand-border rounded mb-4" />
            )}
@@ -127,6 +134,27 @@ function PostDetail() {
               </div>
            </div>
         </div>
+
+        {/* Hero Image */}
+        {(post.image || editing) && (
+            <div className="mb-12 rounded-3xl overflow-hidden border border-brand-border bg-brand-surface">
+                 {!editing ? (
+                     post.image && <img src={post.image} alt={post.title} className="w-full h-auto max-h-[600px] object-cover" onError={(e) => e.target.style.display = 'none'} />
+                 ) : (
+                     <div className="p-4">
+                        <label className="block text-sm font-medium text-brand-text-secondary mb-2">Cover Image URL</label>
+                        <input 
+                           type="url" 
+                           value={editImage} 
+                           onChange={(e) => setEditImage(e.target.value)} 
+                           placeholder="https://example.com/image.jpg"
+                           className="w-full bg-brand-bg border border-brand-border rounded p-2 text-brand-text"
+                        />
+                     </div>
+                 )}
+            </div>
+        )}
+
 
         {/* Action Bar */}
         {userEmail === post.author && !editing && (

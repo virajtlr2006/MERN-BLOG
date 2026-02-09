@@ -13,7 +13,8 @@ const postSchema = new mongoose.Schema({
   title: { type: String, required: true },
   content: { type: String, required: true },
   author: { type: String, required: true }, // author email
-  category: { type: String, default: 'General' }
+  category: { type: String, default: 'General' },
+  image: { type: String, default: '' }
 }, { timestamps: true });
 
 // Comment Schema

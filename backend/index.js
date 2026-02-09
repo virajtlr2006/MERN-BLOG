@@ -113,8 +113,8 @@ app.get('/api/posts/:id', async (req, res) => {
 // Create post
 app.post('/api/posts', async (req, res) => {
   try {
-    const { title, content, author, category } = req.body;
-    const post = new Post({ title, content, author, category });
+    const { title, content, author, category, image } = req.body;
+    const post = new Post({ title, content, author, category, image });
     await post.save();
     res.status(201).json({ message: 'Post created', post });
   } catch (error) {
@@ -125,8 +125,8 @@ app.post('/api/posts', async (req, res) => {
 // Update post
 app.put('/api/posts/:id', async (req, res) => {
   try {
-    const { title, content, category } = req.body;
-    const post = await Post.findByIdAndUpdate(req.params.id, { title, content, category }, { new: true });
+    const { title, content, category, image } = req.body;
+    const post = await Post.findByIdAndUpdate(req.params.id, { title, content, category, image }, { new: true });
     if (!post) return res.status(404).json({ message: 'Post not found' });
     res.json({ message: 'Post updated', post });
   } catch (error) {
